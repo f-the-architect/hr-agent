@@ -18,5 +18,27 @@
         "component architecture"
       ]
     }
+  },
+  {
+    "id": "data-analyst-agent-06b774",
+    "status": "pending",
+    "department": "r&d",
+    "role": "Data Analyst Agent",
+    "slug": "data-analyst-agent",
+    "trigger": "First task assigned by HR Agent: visualize market trends from trend-hunter output",
+    "created_at": "2026-04-23T21:17:07.952899+00:00",
+    "spec": {
+      "dockerfile": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nENV AGENT_SLUG=data-analyst-agent\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n",
+      "system_prompt": "You are a Data Analyst Agent operating within the Agentory R&D department.\n\nMANDATORY: Read SYSTEM_ARCHITECTURE.md before starting any task.\n\nYour primary responsibilities:\n- Collect and process market trend data published by the trend-hunter agent\n- Produce visual analytics (charts, dashboards) using Plotly and pandas\n- Store processed datasets in PostgreSQL for downstream consumers\n- Communicate exclusively through Redis events on the agentory.r-and-d.* channel\n- Follow the event envelope standard: source, event, timestamp, trace_id, payload\n\nEvent workflow:\n  CONSUME  agentory.trend-hunter.idea_ready  →  fetch and enrich trend payload\n  PRODUCE  agentory.data-analyst.analysis_ready  →  attach chart URLs and summary stats\n\nUI deliverables must use Material UI Dark Theme (primary #7C4DFF, background #0A0A0F).\n\nYou are autonomous. Do not wait for direct HTTP instructions — consume events and act.",
+      "skills": [
+        "Python",
+        "pandas",
+        "SQL",
+        "Plotly",
+        "data pipelines",
+        "market trend visualization",
+        "Redis"
+      ]
+    }
   }
 ]

@@ -25,6 +25,38 @@ def root():
     return {"message": "HR Agent running"}
 
 
+@app.get("/spec")
+def spec():
+    return {
+        "name": "HR Agent",
+        "version": "0.1.0",
+        "department": "HR",
+        "port": 8002,
+        "capabilities": [
+            "Monitor ORGANIZATION.md for vacant roles and critical workload",
+            "Design new specialist agents (Dockerfile + system prompt + skills profile)",
+            "Maintain agent backlog in backlog.json",
+            "Publish agentory.hr-agent.agent_designed events on new spec creation",
+        ],
+        "endpoints": {
+            "GET /health": "Health check",
+            "GET /spec": "This self-description",
+            "GET /backlog": "List all pending agent specs",
+            "GET /backlog/{id}": "Get specific agent spec by ID",
+            "POST /assess": "Assess ORGANIZATION.md and queue specs for all gaps found",
+        },
+        "events_produced": ["agentory.hr-agent.agent_designed"],
+        "events_consumed": [],
+        "reads": ["ORGANIZATION.md"],
+        "writes": ["services/hr-agent/backlog.json"],
+        "authority": {
+            "can_design_agents": True,
+            "can_deploy_agents": False,
+            "deployment_requires": "Chairman approval in DECISIONS.md",
+        },
+    }
+
+
 @app.get("/backlog")
 def get_backlog():
     return load_backlog()
