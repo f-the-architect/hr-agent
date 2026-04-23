@@ -1,0 +1,6 @@
+anthropic
+redis
+psycopg2-binary
+pydantic
+fastapi
+uvicorn[standard]
